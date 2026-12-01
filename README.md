@@ -1,32 +1,36 @@
-# خُطوة — مختبر أساسيات البرمجة
+# Khatwa (خُطوة): Programming Basics Lab
 
-مشروع تعليمي تفاعلي يشرح مفاهيم برمجية مشتركة بين لغات كثيرة، مع أمثلة قابلة للتبديل بين Python وJavaScript وJava وC++.
+An interactive teaching project that explains concepts shared by many programming languages, with examples you can switch between Python, JavaScript, Java and C++.
 
-## تشغيل المشروع
+**Live:** https://mohammed-saray.github.io/khatwa/
 
-1. فك ضغط مجلد المشروع إذا استلمته كملف ZIP.
-2. افتح المجلد في Visual Studio Code.
-3. افتح `index.html` في المتصفح. لا توجد مكتبات أو خطوات بناء مطلوبة.
+> The lesson interface is in Arabic.
 
-يمكن أيضاً فتح المجلد عبر إضافة Live Server في VS Code لتحديث الصفحة تلقائياً بعد حفظ التغييرات.
+## Run it
 
-## محتويات المشروع
+1. Unzip the project folder if you received it as a ZIP file.
+2. Open the folder in Visual Studio Code.
+3. Open `index.html` in your browser. No libraries or build step required.
 
-- `index.html` — بنية الواجهة.
-- `styles.css` — التصميم والحركات.
-- `app.js` — الدروس، خطوات التنفيذ، الرسوم، وبرومبت Google Flow.
+You can also use the Live Server extension in VS Code to reload the page after saving changes.
 
-## الدروس
+## Files
 
-1. الإدخال والإخراج.
-2. المتغيرات وأنواع البيانات.
-3. العمليات والتعابير.
-4. القرارات `if / else`.
-5. التكرار `for`.
-6. التكرار `while`.
-7. الدوال والنتائج.
-8. القوائم والمصفوفات والفهرسة.
+- `index.html`: page structure.
+- `styles.css`: design and animations.
+- `app.js`: lessons, execution steps, drawings and the Google Flow prompt.
 
-يمكن تعديل أرقام العمليات، وعدد تكرارات الحلقات، ومدخل الدالة، وعناصر القائمة؛ ويتحدث الكود والمشهد وبرومبت Google Flow وفق القيم الجديدة. زر التشغيل يفعّل حركة عناصر المشهد ومؤشر السطر، والإيقاف المؤقت يثبت الحركة. زر الخطوة التالية يعرض كل مرحلة على حدة، ويمكن تغيير سرعة التشغيل من القائمة. الواجهة بتصميم ورقي هادئ (حبر وطين وزيتوني)، وتتكيّف أعمدتها وأزرارها مع شاشة اللابتوب والموبايل.
+## Lessons
 
-المشاهد التعليمية أمثلة موجهة وليست منفذاً عاماً لأي كود يكتبه المستخدم. زر Google Flow يجهز برومبت نصياً من الدرس والقيم المختارة؛ نقل البرومبت إلى Flow يتم يدوياً.
+1. Input and output.
+2. Variables and data types.
+3. Operators and expressions.
+4. `if / else` decisions.
+5. `for` loops.
+6. `while` loops.
+7. Functions and return values.
+8. Lists, arrays and indexing.
+
+You can change the numbers, loop counts, function input and list items; the code, scene and Google Flow prompt update to match. Play animates the scene and the current-line marker, Pause freezes it, Next step shows one stage at a time, and the speed is adjustable. The paper-style layout adapts to laptop and phone screens.
+
+The scenes are guided examples, not a general runner for any code you type. The Google Flow button prepares a text prompt from the lesson and your values; you paste it into Flow yourself.
