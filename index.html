@@ -17,7 +17,7 @@
     <header class="topbar">
       <a class="brand" id="brandLink" href="#" aria-label="خطوة - الصفحة الرئيسية"><span class="brand-icon">خ</span><span><b>خُطوة</b><small>مختبر أساسيات البرمجة</small></span></a>
       <div class="top-tools">
-        <div class="top-meta">8 مفاهيم · 4 لغات</div>
+        <div class="top-meta">9 مفاهيم · 4 لغات</div>
         <button class="btn btn-settings" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><span>الإعدادات</span><i class="chev" aria-hidden="true">▾</i></button>
         <button class="btn ui-toggle" id="uiToggle" type="button">EN</button>
       </div>
@@ -79,19 +79,31 @@
 
     <div class="layout">
       <aside class="lesson-rail" id="lessonRail">
-        <div class="rail-heading"><span>المسار التعليمي</span><span class="rail-count">01 — 08</span></div>
+        <div class="rail-heading"><span>المسار التعليمي</span><span class="rail-count">01 — 09</span></div>
         <button class="mobile-lesson-toggle" id="mobileLessonToggle" type="button" aria-expanded="false" aria-controls="lessonNav">
           <span class="mobile-lesson-meta">
-            <span class="mobile-lesson-badge" id="mobileLessonNum">01 / 08</span>
+            <span class="mobile-lesson-badge" id="mobileLessonNum">01 / 09</span>
             <b id="mobileLessonTitle">الإدخال والإخراج</b>
           </span>
           <span class="mobile-lesson-action"><span>تغيير الدرس</span><i class="chev" aria-hidden="true">▾</i></span>
         </button>
         <nav id="lessonNav" class="lesson-nav" aria-label="دروس البرمجة"></nav>
+        <div class="rail-heading rail-heading-ai"><span id="aiRailTitle">التعامل مع الذكاء الاصطناعي</span><span class="rail-count">01 — 04</span></div>
+        <nav id="aiNav" class="lesson-nav" aria-label="التعامل مع الذكاء الاصطناعي"></nav>
         <div class="rail-foot"><span>المفهوم البرمجي ثابت،<br>والصياغة تختلف من لغة إلى أخرى.</span></div>
       </aside>
 
-      <main class="lesson-workspace">
+      <main class="lesson-workspace" id="lessonWorkspace">
+        <section class="ai-workspace" id="aiWorkspace" hidden>
+          <div class="lesson-heading">
+            <div class="heading-copy"><div class="eyebrow" id="aiEyebrow"></div><h1 id="aiTitle"></h1><p id="aiSub"></p></div>
+            <div class="progress-box"><span id="aiProgress"></span><div class="progress-track"><i id="aiBar"></i></div></div>
+          </div>
+          <section class="panel ai-card"><div class="ai-concept" id="aiConcept"></div></section>
+          <section class="panel ai-card" id="aiWidget"></section>
+          <section class="panel ai-card ai-detail-card"><button class="disclosure-bar" id="aiDetailBtn" type="button" aria-expanded="false" aria-controls="aiDetail"><span></span><i class="chev" aria-hidden="true">▾</i></button><div class="disclosure-body" id="aiDetail" hidden></div></section>
+          <section class="panel ai-card"><b class="ai-quiz-title" id="aiQuizTitle"></b><div id="aiQuiz"></div></section>
+        </section>
         <section class="lesson-heading">
           <div class="heading-copy"><div class="eyebrow" id="lessonGroup">أساسيات البرمجة</div><h1 id="lessonTitle"></h1><p id="lessonSub"></p></div>
           <div class="progress-box"><span id="progressText"></span><div class="progress-track"><i id="progressBar"></i></div></div>
@@ -238,5 +250,6 @@
   <script src="extras.js"></script>
   <script src="skill-builder.js"></script>
   <script src="custom-color.js"></script>
+  <script src="ai-track.js"></script>
 </body>
 </html>

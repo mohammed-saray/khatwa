@@ -23,7 +23,7 @@
     'مختبر أساسيات البرمجة': 'Programming basics lab',
     'خُطوة': 'Khatwa',
     'خ': 'K',
-    '8 مفاهيم · 4 لغات': '8 concepts · 4 languages',
+    '9 مفاهيم · 4 لغات': '9 concepts · 4 languages',
     'الإعدادات': 'Settings',
     'ألوان الموقع': 'Site theme',
     'ورقي': 'Paper',
@@ -97,6 +97,7 @@
     for: { title: 'The for Loop', group: 'Repeating instructions', sub: 'A loop walks over items, or runs a fixed number of times.', note: 'A <b>for</b> loop repeats a block of instructions for each item or value. The example starts at 1 and repeats as many times as you set below the scene (3 by default); the same idea exists in many languages in different forms.' },
     while: { title: 'The while Loop', group: 'Repeating instructions', sub: 'The loop keeps working as long as the condition is true.', note: 'A <b>while</b> loop keeps repeating while its condition is true. Some value in the condition must change, or the loop never stops.' },
     function: { title: 'Functions and Results', group: 'Organising and reusing', sub: 'A function bundles instructions under a name, takes inputs and returns a result.', note: 'A function is a reusable piece. It receives a <b>parameter</b>, runs its steps, and can <b>return</b> a value the rest of the program uses.' },
+    debug: { title: 'Debugging', group: 'Fixing problems', sub: 'Compare what you expected with what happened, then isolate the cause and fix it.', note: 'A <b>bug</b> means the program does something other than what we meant. Follow five steps: state the expected output, run the code, trace the values, isolate the suspect line, then fix it and test again. The example has one bug; turn on the fix and watch the output.' },
     list: { title: 'Lists and Arrays', group: 'Grouping data', sub: 'Store several values in one collection and fetch one by its position.', note: 'A list or array stores a group of items under one name. We reach an item by its index; many languages count from zero.' }
   };
   const STEP = {
@@ -191,6 +192,9 @@
       { ar: 'الدالة <code>double(number)</code> ترجع <code>number * 2</code>. ماذا ترجع <code>double(7)</code>؟', en: 'The function <code>double(number)</code> returns <code>number * 2</code>. What does <code>double(7)</code> return?', o: ['7', '14', '27', '2'], a: 1, ea: '7 × 2 = 14.', ee: '7 × 2 = 14.' },
       { ar: 'أي كلمة في Python ترجع نتيجة من الدالة؟', en: 'Which Python keyword sends a result back from a function?', o: ['print', 'return', 'def', 'input'], a: 1, ea: 'تُنهي الكلمة return تنفيذ الدالة وتُرجع القيمة إلى موضع الاستدعاء.', ee: 'return ends the function and hands the value back to the caller.' }
     ],
+    debug: [
+      { ar: 'الكود يجمع الأسعار 4 و9 و2 لكنه يطبع 2 بدل 15. ما السطر الأكثر اشتباهاً؟', en: 'The code sums the prices 4, 9 and 2 but prints 2 instead of 15. Which line is the most suspicious?', o: ['<code>total = p</code>', '<code>total = 0</code>', '<code>print(total)</code>'], a: 0, ea: 'يستبدل هذا السطر total بقيمة السعر الحالي في كل دورة بدل أن يضيف إليها، لذلك تبقى آخر قيمة فقط.', ee: 'This line replaces total with the current price on every pass instead of adding to it, so only the last value survives.' }
+    ],
     list: [
       { ar: '<code>scores = [4, 9, 2, 7]</code>. ماذا يعطي <code>scores[3]</code>؟', en: '<code>scores = [4, 9, 2, 7]</code>. What does <code>scores[3]</code> give?', o: ['2', '7', '9', '4'], a: 1, ea: 'يبدأ العدّ من الصفر، لذا يشير الفهرس 3 إلى العنصر الرابع: 7.', ee: 'Counting starts at 0, so index 3 is the fourth item: 7.' },
       { ar: 'ما فهرس أول عنصر في القائمة؟', en: 'What is the index of the first item in a list?', o: ['0', '1', '-1', '2'], a: 0, ea: 'أغلب اللغات تبدأ الفهرسة من الصفر.', ee: 'Most languages start indexing at zero.' }
@@ -276,7 +280,7 @@
     const numEl = $('mobileLessonNum'), titleEl = $('mobileLessonTitle');
     if (!numEl || !titleEl) return;
     const idx = lessons.indexOf(current);
-    numEl.textContent = `${String(idx + 1).padStart(2, '0')} / 08`;
+    numEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(lessons.length).padStart(2, '0')}`;
     titleEl.textContent = ui === 'en' && EN[current.id] ? EN[current.id].title : current.title;
   }
   if (mobToggle && rail) {

@@ -808,3 +808,49 @@ body.is-playing .flow-arrow,body.is-playing .motion-line:after,body.is-playing .
 .cc-actions{display:flex;flex-wrap:wrap;gap:8px}
 .cc-actions .btn:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:600px){.cc-toggle,.cc-hex-row input,.cc-actions .btn{min-height:44px}.cc-previews{grid-template-columns:1fr}.cc-actions .btn{flex:1 1 auto}}
+
+/* ---------- مسار التعامل مع الذكاء الاصطناعي ---------- */
+.rail-heading-ai{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.lesson-workspace.ai-mode>:not(#aiWorkspace):not(#skillBuilder){display:none!important}
+.lesson-workspace.ai-mode:not(.ai-skill)>#skillBuilder{display:none!important}
+.ai-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.ai-card{min-width:0}#aiProgress{direction:ltr;unicode-bidi:isolate}.ai-box .btn,.ai-box .ex-opt{white-space:normal;max-width:100%}.ai-box .ex-opt{font-family:var(--font)}
+.ai-card{padding:16px 18px}
+.ai-concept p{margin:0 0 10px;line-height:1.9;font-size:14.5px}
+.ai-concept p:last-child{margin-bottom:0}
+.ai-concept code,.ai-detail-card code{direction:ltr;unicode-bidi:isolate;font:500 13px var(--mono);background:var(--sunk);padding:2px 6px;border-radius:4px}
+.ai-detail-card .disclosure-bar{justify-content:space-between}
+.ai-detail-card .disclosure-body{padding:4px 4px 0;line-height:1.85;font-size:14px}
+.ai-quiz-title{display:block;margin-bottom:10px;font:700 15px var(--head)}
+.ai-box{display:grid;gap:10px}
+.ai-label{margin:0;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.ai-vague{margin:0;padding:10px 12px;border:1px dashed var(--line2);border-radius:6px;background:var(--sunk);font-weight:600}
+.ai-field{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.ai-field input,.ai-text{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;background:var(--card);color:var(--ink);font:400 14px/1.6 var(--font)}
+.ai-text{font-family:var(--mono);font-size:13px;resize:vertical;unicode-bidi:plaintext}
+.ai-score{margin:0;font:600 12.5px var(--mono);color:var(--clay)}
+.ai-pre{margin:0;padding:12px;border:1px solid var(--line2);border-radius:6px;background:var(--stage);color:var(--ink);white-space:pre-wrap;font:13px/1.8 var(--mono);unicode-bidi:plaintext;overflow-x:auto}
+.ai-code{direction:ltr;text-align:left}
+.ai-worked{border-color:var(--olive)}
+.ai-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ai-scn{padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.ai-scn p:first-child{margin:0 0 8px;font-weight:600;font-size:14px}
+.ai-stages,.ai-flow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+.ai-stages li,.ai-flow span{padding:6px 10px;border:1px solid var(--line2);border-radius:6px;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--card)}
+.ai-stages li.cur,.ai-flow span.cur{border-color:var(--clay);background:var(--clay-soft);color:var(--ink)}
+.ai-stages li.past{border-color:var(--olive);color:var(--ink)}
+.ai-flow i{font-style:normal;color:var(--ink3);font-size:12px}
+.ai-checks{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+.ai-checks li.ok{color:var(--olive)}.ai-checks li.bad{color:var(--ochre)}
+.ai-feed{display:flex;flex-wrap:wrap;gap:8px}
+.ai-feed .ex-opt{font-family:var(--font);text-align:start;unicode-bidi:plaintext}
+.ai-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ai-compare>div{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.ai-compare p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.trace-table{margin:12px auto 0;border-collapse:collapse;font:13px var(--mono);direction:ltr}
+.trace-table th,.trace-table td{padding:4px 14px;border:1px solid var(--line2);text-align:center}
+.trace-table tr.ok td{background:var(--olive-soft)}.trace-table tr.bad td:nth-child(2){background:var(--ochre-soft)}
+.check-label{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.check-label input{width:20px;height:20px;accent-color:var(--clay)}
+.lesson-rail.is-open .rail-heading-ai{display:flex}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ai-compare{grid-template-columns:1fr}.ai-card{padding:14px}.ai-actions .btn,.ai-feed .btn{flex:1 1 auto;min-height:44px}.ai-field input{min-height:44px}}
