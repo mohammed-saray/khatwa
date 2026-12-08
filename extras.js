@@ -229,7 +229,7 @@
     markDone();
   }
   function markDone() {
-    document.querySelectorAll('.lesson-link').forEach(b => {
+    document.querySelectorAll('#lessonNav .lesson-link').forEach(b => {
       const n = (EX[b.dataset.lesson] || []).length;
       b.classList.toggle('done', n > 0 && doneCount(b.dataset.lesson) >= n);
     });

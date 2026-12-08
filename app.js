@@ -116,7 +116,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 
 function renderNav(){
   $('lessonNav').innerHTML = lessons.map((l,i)=>`<button class="lesson-link ${l.id===current.id?'active':''}" data-lesson="${l.id}" type="button"><span class="lesson-number">${String(i+1).padStart(2,'0')}</span><span>${l.title}</span></button>`).join('');
-  document.querySelectorAll('.lesson-link').forEach(button=>button.addEventListener('click',()=>selectLesson(button.dataset.lesson)));
+  document.querySelectorAll('#lessonNav .lesson-link').forEach(button=>button.addEventListener('click',()=>selectLesson(button.dataset.lesson)));
 }
 function selectLesson(id){stopPlayback();current=lessons.find(item=>item.id===id);stepIndex=0;$('promptCard').hidden=true;renderNav();render()}
 function setLanguage(next){language=next;document.querySelectorAll('.lang').forEach(button=>button.classList.toggle('active',button.dataset.lang===language));render()}

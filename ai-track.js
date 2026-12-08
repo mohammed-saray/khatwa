@@ -214,7 +214,7 @@ description: Use when I ask for my weekly status report.
   const templateFor = i => HLABELS.map(([k, l]) => `${t(l)}: ${t(HSTAGES[i][1][k])}`).join('\n');
   function widgetHuman() {
     const s = S.human; if (s.text === null) s.text = templateFor(s.stage);
-    return `<div class="ai-box"><p class="ai-flow" aria-hidden="true">${['فكرة', 'تنفيذ', 'مراجعة'].map((a, i) => `<span class="${i === s.stage || i === s.stage + 1 ? 'cur' : ''}">${t([a, ['Ideas', 'Build', 'Review'][i]])}</span>`).join('<i>→ 👤 →</i>')}</p>
+    return `<div class="ai-box"><p class="ai-flow" aria-hidden="true">${['فكرة', 'تنفيذ', 'مراجعة'].map((a, i) => `<span class="${i === s.stage || i === s.stage + 1 ? 'cur' : ''}">${t([a, ['Ideas', 'Build', 'Review'][i]])}</span>`).join(`<i>→ ${t(['أنت', 'you'])} →</i>`)}</p>
       <div class="ex-opts ai-stagepick" role="group" aria-label="${t(['اختر النقل', 'Choose the handoff'])}">${HSTAGES.map((h, i) => `<button type="button" class="btn ex-opt${i === s.stage ? ' ok' : ''}" data-st="${i}" aria-pressed="${i === s.stage}">${esc(t(h[0]))}</button>`).join('')}</div>
       <p class="ai-label">${t(['قالب النقل (قابل للتعديل). هذا مثال تجريبي بلا بيانات حقيقية.', 'Handoff template (editable). This is a mock example with no real data.'])}</p>
       <textarea id="aiHandoff" class="ai-text" rows="9" dir="auto" aria-describedby="aiHandoffFb">${esc(s.text)}</textarea>
