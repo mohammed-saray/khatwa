@@ -414,7 +414,368 @@ body.is-playing .flow-arrow,body.is-playing .motion-line:after,body.is-playing .
 }
 
 /* ألوان الموقع الخمسة المحفوظة */
-:root[data-theme="ocean"]{--paper:#F2F6F9;--card:#FFFFFF;--sunk:#E5EEF4;--stage:#F6FAFC;--editor:#FCFEFF;--ink:#12202B;--ink2:#394B59;--ink3:#526472;--line:#D5E1EA;--line2:#B6C8D6;--clay:#0F5E8C;--clay-soft:#E0F0FA;--clay-hover:#0B4B70;--grid-line:rgba(15,94,140,.085);--term-bg:#12202B;--term-fg:#E6F2F8}
-:root[data-theme="forest"]{--paper:#F4F6F0;--card:#FFFFFF;--sunk:#E7ECE0;--stage:#F8FAF5;--editor:#FCFDFB;--ink:#182216;--ink2:#3F4D3B;--ink3:#556350;--line:#D7DFCE;--line2:#BAC6AE;--clay:#2D6A2E;--clay-soft:#E2F1E1;--clay-hover:#225323;--grid-line:rgba(45,106,46,.085);--term-bg:#182216;--term-fg:#E7F2E2}
-:root[data-theme="plum"]{--paper:#F7F4F8;--card:#FFFFFF;--sunk:#EDE6F0;--stage:#FAF7FB;--editor:#FEFCFF;--ink:#221728;--ink2:#4B3C54;--ink3:#63526E;--line:#DFD5E5;--line2:#C5B5CE;--clay:#7A2E82;--clay-soft:#F4E6F6;--clay-hover:#612268;--grid-line:rgba(122,46,130,.09);--term-bg:#221728;--term-fg:#F3E8F6}
-:root[data-theme="night"]{--paper:#13121A;--card:#1C1A26;--sunk:#262334;--stage:#171520;--editor:#15131E;--ink:#F3F1FA;--ink2:#C9C3DA;--ink3:#9F98B5;--line:#2F2B3F;--line2:#443E5B;--clay:#A78BFA;--clay-soft:#2A2344;--clay-hover:#C4B5FD;--on-accent:#13111C;--grid-line:rgba(167,139,250,.085);--blue:#93C5FD;--blue-soft:#1D2538;--olive:#86EFAC;--olive-soft:#192E22;--ochre:#FCD34D;--ochre-soft:#332A18;--amber:#FCD34D;--term-bg:#0E0D14;--term-fg:#F3F1FA}
+:root{--bg-scrim:rgba(250,249,246,.78)}
+:root[data-theme="ocean"]{--paper:#F2F6F9;--card:#FFFFFF;--sunk:#E5EEF4;--stage:#F6FAFC;--editor:#FCFEFF;--ink:#12202B;--ink2:#394B59;--ink3:#526472;--line:#D5E1EA;--line2:#B6C8D6;--clay:#0F5E8C;--clay-soft:#E0F0FA;--clay-hover:#0B4B70;--grid-line:rgba(15,94,140,.085);--term-bg:#12202B;--term-fg:#E6F2F8;--bg-scrim:rgba(242,246,249,.78)}
+:root[data-theme="forest"]{--paper:#F4F6F0;--card:#FFFFFF;--sunk:#E7ECE0;--stage:#F8FAF5;--editor:#FCFDFB;--ink:#182216;--ink2:#3F4D3B;--ink3:#556350;--line:#D7DFCE;--line2:#BAC6AE;--clay:#2D6A2E;--clay-soft:#E2F1E1;--clay-hover:#225323;--grid-line:rgba(45,106,46,.085);--term-bg:#182216;--term-fg:#E7F2E2;--bg-scrim:rgba(244,246,240,.78)}
+:root[data-theme="plum"]{--paper:#F7F4F8;--card:#FFFFFF;--sunk:#EDE6F0;--stage:#FAF7FB;--editor:#FEFCFF;--ink:#221728;--ink2:#4B3C54;--ink3:#63526E;--line:#DFD5E5;--line2:#C5B5CE;--clay:#7A2E82;--clay-soft:#F4E6F6;--clay-hover:#612268;--grid-line:rgba(122,46,130,.09);--term-bg:#221728;--term-fg:#F3E8F6;--bg-scrim:rgba(247,244,248,.78)}
+:root[data-theme="night"]{--paper:#13121A;--card:#1C1A26;--sunk:#262334;--stage:#171520;--editor:#15131E;--ink:#F3F1FA;--ink2:#C9C3DA;--ink3:#9F98B5;--line:#2F2B3F;--line2:#443E5B;--clay:#A78BFA;--clay-soft:#2A2344;--clay-hover:#C4B5FD;--on-accent:#13111C;--grid-line:rgba(167,139,250,.085);--blue:#93C5FD;--blue-soft:#1D2538;--olive:#86EFAC;--olive-soft:#192E22;--ochre:#FCD34D;--ochre-soft:#332A18;--amber:#FCD34D;--term-bg:#0E0D14;--term-fg:#F3F1FA;--bg-scrim:rgba(19,18,26,.82)}
+
+/* ---------- خلفية صورة مخصصة محلية فقط ---------- */
+.custom-bg-layer{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transition:opacity .25s ease;
+}
+:root[data-custom-bg="true"] .custom-bg-layer{
+  opacity:1;
+  background-image:linear-gradient(var(--bg-scrim),var(--bg-scrim)),var(--custom-bg-image);
+}
+:root[data-custom-bg="true"] body::before{opacity:.35}
+:root[data-custom-bg="true"] .topbar{
+  background:var(--card);
+  padding-inline:14px;
+  border-radius:0 0 8px 8px;
+  border:1px solid var(--line2);
+  border-top:0;
+}
+:root[data-custom-bg="true"] .lesson-rail{
+  background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:8px;
+  padding:14px;
+  min-height:auto;
+  align-self:start;
+}
+:root[data-custom-bg="true"] .lesson-heading,
+:root[data-custom-bg="true"] .lesson-footer{
+  background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:8px;
+  padding:12px 14px;
+}
+@media(max-width:900px){
+  :root[data-custom-bg="true"] .lesson-rail{
+    background:transparent;
+    border:0;
+    padding:0;
+  }
+}
+
+.bg-settings-group{
+  flex-basis:100%;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  justify-content:flex-start;
+  align-items:center;
+}
+.bg-controls{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.bg-thumb{
+  width:46px;
+  height:36px;
+  border-radius:6px;
+  border:1px solid var(--line2);
+  background:var(--sunk);
+  background-size:cover;
+  background-position:center;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex:none;
+}
+.bg-thumb-empty{font-size:10px;color:var(--ink3);font-weight:600}
+.bg-btn{min-height:38px;padding:0 12px;font-size:12px}
+.bg-btn:disabled{opacity:.5;cursor:not-allowed}
+.bg-status{
+  font-size:11.5px;
+  color:var(--ink3);
+  overflow-wrap:anywhere;
+}
+.bg-status.is-error{color:var(--ochre);font-weight:600}
+
+/* ---------- قسم اصنع مهارة مع خُطوة (Create a Skill with Khatwa) ---------- */
+.skill-card{
+  margin-top:22px;
+  border:1.5px solid var(--clay);
+  overflow:hidden;
+}
+.skill-head{
+  padding:16px 18px;
+  background:var(--clay-soft);
+  border-bottom:1px solid var(--line2);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.skill-head-copy{min-width:0;flex:1 1 260px}
+.skill-eyebrow{font-size:11.5px;font-weight:700;color:var(--clay);margin-bottom:2px}
+.skill-head-copy h2{font:700 20px/1.3 var(--head);margin:0 0 4px;color:var(--ink)}
+.skill-head-copy p{margin:0;font-size:13px;color:var(--ink2);line-height:1.6}
+.skill-head-copy code{direction:ltr;unicode-bidi:isolate;font:500 12px var(--mono);background:var(--card);padding:1px 5px;border-radius:4px;border:1px solid var(--line2)}
+.skill-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.skill-badge{
+  border:1px solid var(--clay);
+  background:var(--card);
+  color:var(--clay);
+  border-radius:99px;
+  padding:4px 10px;
+  font:600 11px var(--mono);
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+.skill-collapse-btn{min-height:38px;padding:0 12px;font-size:12.5px}
+
+.skill-body{padding:16px 18px 18px;display:grid;gap:14px}
+.skill-privacy-note{
+  padding:10px 12px;
+  border-radius:6px;
+  background:var(--olive-soft);
+  border-inline-start:3px solid var(--olive);
+  color:var(--ink);
+  font-size:12.5px;
+  line-height:1.6;
+}
+.skill-import-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.skill-import-stats{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink2);
+  margin-inline-start:auto;
+}
+
+.skill-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:16px;
+  align-items:start;
+}
+.skill-col{min-width:0;display:grid;gap:12px}
+.skill-subhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.skill-subhead b{font:700 14px/1.3 var(--head);color:var(--ink)}
+.skill-tree-actions{display:inline-flex;gap:6px;flex-wrap:wrap}
+
+.skill-tree{
+  border:1px solid var(--line2);
+  border-radius:6px;
+  background:var(--stage);
+  padding:10px;
+  max-height:420px;
+  overflow:auto;
+  display:grid;
+  gap:8px;
+}
+.skill-empty{
+  margin:0;
+  padding:16px 10px;
+  text-align:center;
+  color:var(--ink3);
+  font-size:13px;
+  line-height:1.65;
+}
+.skill-folder{
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--card);
+  overflow:hidden;
+}
+.skill-folder-summary{
+  cursor:pointer;
+  padding:8px 10px;
+  background:var(--sunk);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font:600 12.5px var(--mono);
+  color:var(--ink);
+  list-style:none;
+}
+.skill-folder-summary::-webkit-details-marker{display:none}
+.skill-folder-name{overflow-wrap:anywhere}
+.skill-folder-name::before{content:'▸ ';color:var(--clay)}
+.skill-folder[open] > .skill-folder-summary .skill-folder-name::before{content:'▾ '}
+.skill-folder-count{
+  font:600 11px var(--mono);
+  color:var(--ink3);
+  background:var(--card);
+  border:1px solid var(--line2);
+  border-radius:99px;
+  padding:1px 7px;
+  flex:none;
+}
+.skill-folder-children{
+  padding:8px;
+  display:grid;
+  gap:8px;
+}
+.skill-file-row{
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--card);
+  padding:9px 10px;
+  display:grid;
+  gap:7px;
+  min-width:0;
+}
+.skill-file-row.is-excluded{opacity:.62;background:var(--sunk)}
+.skill-file-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.skill-file-check{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1 1 160px;
+  cursor:pointer;
+}
+.skill-file-check input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  accent-color:var(--clay);
+  flex:none;
+  cursor:pointer;
+}
+.skill-file-path{
+  font:600 12.5px var(--mono);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.skill-file-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+.skill-size-badge{
+  font:500 11px var(--mono);
+  color:var(--ink3);
+  background:var(--sunk);
+  border-radius:4px;
+  padding:2px 6px;
+}
+.skill-text-btn{min-height:32px;padding:0 9px;font-size:11.5px;border-color:var(--line2)}
+.skill-note-input,
+.skill-input,
+.skill-textarea{
+  width:100%;
+  min-width:0;
+  border:1px solid var(--line2);
+  border-radius:6px;
+  background:var(--card);
+  color:var(--ink);
+  padding:8px 10px;
+  font:400 13px/1.5 var(--font);
+}
+.skill-textarea{resize:vertical;min-height:66px}
+.skill-plain-preview{
+  margin:0;
+  padding:10px;
+  max-height:190px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--editor);
+  color:var(--ink);
+  font:400 12px/1.6 var(--mono);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+
+.skill-skipped{
+  border:1px solid var(--ochre);
+  border-radius:6px;
+  background:var(--ochre-soft);
+  padding:8px 10px;
+  font-size:12.5px;
+  color:var(--ink);
+}
+.skill-skipped summary{cursor:pointer;font-weight:700}
+.skill-skipped-list{
+  margin:8px 0 0;
+  padding-inline-start:18px;
+  display:grid;
+  gap:4px;
+  max-height:160px;
+  overflow:auto;
+}
+.skill-skipped-list li{overflow-wrap:anywhere;line-height:1.5}
+.skill-skipped-list code{
+  font:600 11.5px var(--mono);
+  background:var(--card);
+  padding:1px 5px;
+  border-radius:4px;
+  unicode-bidi:isolate;
+}
+
+.skill-form-group{display:grid;gap:6px;min-width:0}
+.skill-label{font-size:13px;font-weight:700;color:var(--ink)}
+.skill-hint{font:500 11.5px var(--mono);color:var(--ink3);overflow-wrap:anywhere}
+.skill-steps-list{display:grid;gap:8px}
+.skill-step-row{display:flex;align-items:center;gap:6px;min-width:0}
+.skill-step-num{font:700 12px var(--mono);color:var(--clay);min-width:20px;flex:none}
+.skill-step-input{flex:1 1 auto}
+.skill-step-del{min-width:38px;min-height:38px;font-size:18px;flex:none}
+.skill-step-del:disabled{opacity:.4;cursor:not-allowed}
+
+.skill-preview-card{
+  border:1px solid var(--line2);
+  border-radius:6px;
+  background:var(--stage);
+  overflow:hidden;
+}
+.skill-preview-actions{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skill-preview-pre{
+  margin:0;
+  padding:14px;
+  max-height:280px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-align:left;
+  color:var(--ink);
+  font:400 12.5px/1.7 var(--mono);
+}
+
+@media(max-width:900px){
+  .skill-grid{grid-template-columns:minmax(0,1fr)}
+  .skill-import-stats{margin-inline-start:0;flex-basis:100%}
+}
+@media(max-width:600px){
+  .skill-head{padding:12px 14px}
+  .skill-body{padding:12px 14px 14px}
+  .skill-head-copy h2{font-size:18px}
+  .bg-btn,.skill-collapse-btn,.skill-text-btn,.skill-step-del,.skill-input,.skill-note-input{min-height:44px}
+  .skill-preview-card .prompt-top{flex-direction:column;align-items:stretch}
+  .skill-preview-actions{width:100%}
+  .skill-preview-actions .btn{flex:1}
+}

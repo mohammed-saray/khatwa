@@ -80,7 +80,11 @@
     'القيم (4 أعداد)': 'Values (4 numbers)',
     'الفهرس': 'Index',
     'أدخل أربعة أعداد وفهرسًا من 0 إلى 3': 'Enter four numbers and an index from 0 to 3',
-    'نُسخ نص المشهد — الصقه في Google Flow': 'Prompt copied — paste it into Google Flow'
+    'نُسخ نص المشهد — الصقه في Google Flow': 'Prompt copied — paste it into Google Flow',
+    'خلفية مخصصة': 'Custom background',
+    'افتراضي': 'Default',
+    'اختر صورة': 'Choose image',
+    'إعادة للافتراضي': 'Reset to default'
   };
   const RX = [[/^الخطوة (\d+) من (\d+)$/, (m, a, b) => 'Step ' + a + ' of ' + b]];
 
@@ -142,7 +146,7 @@
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode(n) {
           const p = n.parentElement;
-          if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('#codeContent,#exercises,.terminal,#promptText')) return NodeFilter.FILTER_REJECT;
+          if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('#codeContent,#exercises,.terminal,#promptText,#skillBuilder,#bgImageStatus')) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -342,6 +346,8 @@
     ui = next; LS.set('khatwa-ui', ui);
     applyChrome(); exLesson = null;
     renderNav(); render();
+    updateBgStatus();
+    document.dispatchEvent(new CustomEvent('khatwa:ui-change', { detail: { ui } }));
   }
   $('uiToggle').addEventListener('click', () => setUI(ui === 'en' ? 'ar' : 'en'));
 
@@ -354,5 +360,144 @@
   }
   document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.pick)));
 
-  setTheme(theme); applyChrome(); exLesson = null; renderNav(); render();
+  /* ---------- خلفية صورة مخصصة (محلية فقط) ---------- */
+  const BG_KEY = 'khatwa-custom-bg';
+  const BG_NAME_KEY = 'khatwa-custom-bg-name';
+  const BG_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+  const BG_PERSIST_MAX_CHARS = 2.6 * 1024 * 1024;
+  const BG_ALLOWED_MIME = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+  const BG_ALLOWED_EXT = /\.(png|jpe?g|webp|gif)$/i;
+  let bgState = { dataUrl: '', name: '', sessionOnly: false, errorKey: '' };
+
+  const BG_MSG = {
+    hint: ['صورة محلية فقط (PNG/JPG/WebP/GIF حتى 5MB)', 'Local image only (PNG/JPG/WebP/GIF up to 5MB)'],
+    badType: ['يُسمح فقط بصور PNG أو JPG أو WebP أو GIF.', 'Only PNG, JPG, WebP, or GIF raster images are allowed.'],
+    tooLarge: ['حجم الصورة يتجاوز الحد المسموح (5MB).', 'Image exceeds the 5MB size limit.'],
+    readErr: ['تعذّرت قراءة الصورة محليًا.', 'Could not read the image locally.'],
+    applied: ['تم تطبيق الخلفية محليًا', 'Custom background applied locally'],
+    reset: ['تمت إعادة الخلفية الافتراضية', 'Default background restored'],
+    sessionNote: ['(لهذه الجلسة فقط)', '(this session only)']
+  };
+  const bgT = k => BG_MSG[k][ui === 'en' ? 1 : 0];
+
+  function showBgToast(text) {
+    const tEl = $('toast');
+    if (!tEl) return;
+    tEl.textContent = text;
+    tEl.classList.add('show');
+    clearTimeout(showBgToast._t);
+    showBgToast._t = setTimeout(() => tEl.classList.remove('show'), 2400);
+  }
+
+  function updateBgStatus() {
+    const statusEl = $('bgImageStatus');
+    const previewEl = $('bgImagePreview');
+    const resetBtn = $('bgImageReset');
+    if (!statusEl || !previewEl || !resetBtn) return;
+    if (bgState.errorKey) {
+      statusEl.textContent = bgT(bgState.errorKey);
+      statusEl.classList.add('is-error');
+    } else if (bgState.dataUrl) {
+      const label = bgState.name ? `${bgT('applied')}: ${bgState.name}` : bgT('applied');
+      statusEl.textContent = bgState.sessionOnly ? `${label} ${bgT('sessionNote')}` : label;
+      statusEl.classList.remove('is-error');
+    } else {
+      statusEl.textContent = bgT('hint');
+      statusEl.classList.remove('is-error');
+    }
+    if (bgState.dataUrl) {
+      previewEl.style.backgroundImage = `url("${bgState.dataUrl.replace(/"/g, '%22')}")`;
+      previewEl.classList.add('has-image');
+      previewEl.textContent = '';
+      resetBtn.disabled = false;
+    } else {
+      previewEl.style.backgroundImage = '';
+      previewEl.classList.remove('has-image');
+      previewEl.innerHTML = `<span class="bg-thumb-empty">${ui === 'en' ? 'Default' : 'افتراضي'}</span>`;
+      resetBtn.disabled = true;
+    }
+  }
+
+  function applyCustomBg(dataUrl, name, persist) {
+    const layer = $('customBgLayer');
+    if (!layer) return;
+    bgState = { dataUrl: dataUrl || '', name: name || '', sessionOnly: false, errorKey: '' };
+    if (dataUrl) {
+      document.documentElement.setAttribute('data-custom-bg', 'true');
+      layer.style.setProperty('--custom-bg-image', `url("${dataUrl.replace(/"/g, '%22')}")`);
+      if (persist) {
+        if (dataUrl.length <= BG_PERSIST_MAX_CHARS) {
+          try {
+            localStorage.setItem(BG_KEY, dataUrl);
+            localStorage.setItem(BG_NAME_KEY, name || '');
+          } catch (e) {
+            bgState.sessionOnly = true;
+          }
+        } else {
+          bgState.sessionOnly = true;
+          try { localStorage.removeItem(BG_KEY); localStorage.removeItem(BG_NAME_KEY); } catch (e) { /* ignore */ }
+        }
+      }
+    } else {
+      document.documentElement.removeAttribute('data-custom-bg');
+      layer.style.removeProperty('--custom-bg-image');
+      try { localStorage.removeItem(BG_KEY); localStorage.removeItem(BG_NAME_KEY); } catch (e) { /* ignore */ }
+    }
+    updateBgStatus();
+  }
+
+  (function initCustomBg() {
+    const input = $('bgImageInput'), pickBtn = $('bgImagePick'), resetBtn = $('bgImageReset');
+    if (!input || !pickBtn || !resetBtn) return;
+    const saved = LS.get(BG_KEY, '');
+    const savedName = LS.get(BG_NAME_KEY, '');
+    if (saved && /^data:image\/(png|jpeg|webp|gif);base64,/i.test(saved)) {
+      applyCustomBg(saved, savedName, false);
+    } else {
+      updateBgStatus();
+    }
+    pickBtn.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file) return;
+      const mimeOk = file.type ? BG_ALLOWED_MIME.has(file.type.toLowerCase()) : BG_ALLOWED_EXT.test(file.name || '');
+      if (!mimeOk) {
+        bgState.errorKey = 'badType';
+        updateBgStatus();
+        showBgToast(bgT('badType'));
+        return;
+      }
+      if (file.size > BG_MAX_BYTES) {
+        bgState.errorKey = 'tooLarge';
+        updateBgStatus();
+        showBgToast(bgT('tooLarge'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = typeof reader.result === 'string' ? reader.result : '';
+        if (!/^data:image\/(png|jpeg|webp|gif);base64,/i.test(res)) {
+          bgState.errorKey = 'badType';
+          updateBgStatus();
+          showBgToast(bgT('badType'));
+          return;
+        }
+        applyCustomBg(res, file.name || '', true);
+        showBgToast(bgT('applied'));
+      };
+      reader.onerror = () => {
+        bgState.errorKey = 'readErr';
+        updateBgStatus();
+        showBgToast(bgT('readErr'));
+      };
+      reader.readAsDataURL(file);
+    });
+    resetBtn.addEventListener('click', () => {
+      applyCustomBg('', '', false);
+      showBgToast(bgT('reset'));
+    });
+  })();
+
+  setTheme(theme); applyChrome(); exLesson = null; renderNav(); render(); updateBgStatus();
 })();
