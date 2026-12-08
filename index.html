@@ -34,6 +34,29 @@
           <button class="swatch" type="button" data-pick="night"><i class="swatch-dot" aria-hidden="true"></i><span>ليلي</span></button>
         </div>
       </div>
+      <div class="settings-group custom-color-group" id="ccGroup" role="group" aria-label="لون مخصّص للتمييز">
+        <button class="btn btn-soft cc-toggle" id="ccToggle" type="button" aria-expanded="false" aria-controls="ccBody"><i class="cc-dot" id="ccDot" aria-hidden="true"></i><span id="ccToggleLabel">لون مخصّص</span><i class="chev" aria-hidden="true">▾</i></button>
+        <div class="cc-body" id="ccBody" hidden>
+          <label class="cc-range"><span id="ccHueLabel">درجة اللون</span><input id="ccHue" class="cc-slider" type="range" min="0" max="360" step="1" dir="ltr"></label>
+          <label class="cc-range"><span id="ccSatLabel">التشبّع</span><input id="ccSat" class="cc-slider" type="range" min="0" max="100" step="1" dir="ltr"></label>
+          <label class="cc-range"><span id="ccLightLabel">السطوع</span><input id="ccLight" class="cc-slider" type="range" min="0" max="100" step="1" dir="ltr"></label>
+          <div class="cc-hex-row">
+            <label for="ccHex" id="ccHexLabel">رمز HEX</label>
+            <input id="ccHex" type="text" dir="ltr" maxlength="7" autocomplete="off" spellcheck="false" aria-describedby="ccErr" aria-invalid="false" value="#5B3FD9">
+          </div>
+          <small class="cc-err" id="ccErr" role="alert"></small>
+          <div class="cc-previews">
+            <div class="cc-prev cc-prev-light" id="ccPrevLight" aria-hidden="true"><span class="cc-cap"></span><span class="cc-btn"></span><span class="cc-link"></span><span class="cc-ratio"></span></div>
+            <div class="cc-prev cc-prev-dark" id="ccPrevDark" aria-hidden="true"><span class="cc-cap"></span><span class="cc-btn"></span><span class="cc-link"></span><span class="cc-ratio"></span></div>
+          </div>
+          <div class="cc-actions">
+            <button class="btn btn-play" id="ccApply" type="button">تطبيق</button>
+            <button class="btn" id="ccCancel" type="button">إلغاء</button>
+            <button class="btn btn-soft" id="ccBack" type="button">الرجوع للوحة الألوان</button>
+          </div>
+        </div>
+        <small class="bg-status" id="ccStatus" role="status"></small>
+      </div>
       <label class="speed-control" for="speed">
         <span class="settings-label">السرعة</span>
         <select id="speed">
@@ -214,5 +237,6 @@
   <script src="app.js"></script>
   <script src="extras.js"></script>
   <script src="skill-builder.js"></script>
+  <script src="custom-color.js"></script>
 </body>
 </html>
