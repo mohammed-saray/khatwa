@@ -3,26 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eee3">
+  <meta name="theme-color" content="#FAF9F6">
   <meta name="description" content="خُطوة: مختبر تفاعلي يشرح أساسيات البرمجة (المتغيرات، الشروط، الحلقات، الدوال، القوائم) بأمثلة Python وJavaScript ومشاهد متحركة.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23b4452a%27/%3E%3Ctext x=%2716%27 y=%2725%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E%D8%AE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%235B3FD9%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3E%D8%AE%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>خُطوة | مختبر أساسيات البرمجة</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="خطوة - الصفحة الرئيسية"><span class="brand-icon">خ</span><span><b>خُطوة</b><small>مختبر أساسيات البرمجة</small></span></a>
-      <div class="top-tools"><div class="top-meta">8 مفاهيم · 4 لغات</div><div class="themes" id="themes" role="group" aria-label="ألوان الموقع"><button class="swatch" type="button" data-pick="paper"></button><button class="swatch" type="button" data-pick="ocean"></button><button class="swatch" type="button" data-pick="forest"></button><button class="swatch" type="button" data-pick="plum"></button><button class="swatch" type="button" data-pick="night"></button></div><button class="btn ui-toggle" id="uiToggle" type="button">EN</button></div>
+      <a class="brand" id="brandLink" href="#" aria-label="خطوة - الصفحة الرئيسية"><span class="brand-icon">خ</span><span><b>خُطوة</b><small>مختبر أساسيات البرمجة</small></span></a>
+      <div class="top-tools">
+        <div class="top-meta">8 مفاهيم · 4 لغات</div>
+        <button class="btn btn-settings" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel"><span>الإعدادات</span><i class="chev" aria-hidden="true">▾</i></button>
+        <button class="btn ui-toggle" id="uiToggle" type="button">EN</button>
+      </div>
     </header>
 
+    <section class="settings-panel panel" id="settingsPanel" aria-label="إعدادات العرض والسرعة" hidden>
+      <div class="settings-group">
+        <span class="settings-label">ألوان الموقع</span>
+        <div class="themes" id="themes" role="group" aria-label="ألوان الموقع">
+          <button class="swatch" type="button" data-pick="paper"><i class="swatch-dot" aria-hidden="true"></i><span>ورقي</span></button>
+          <button class="swatch" type="button" data-pick="ocean"><i class="swatch-dot" aria-hidden="true"></i><span>محيط</span></button>
+          <button class="swatch" type="button" data-pick="forest"><i class="swatch-dot" aria-hidden="true"></i><span>غابة</span></button>
+          <button class="swatch" type="button" data-pick="plum"><i class="swatch-dot" aria-hidden="true"></i><span>برقوق</span></button>
+          <button class="swatch" type="button" data-pick="night"><i class="swatch-dot" aria-hidden="true"></i><span>ليلي</span></button>
+        </div>
+      </div>
+      <label class="speed-control" for="speed">
+        <span class="settings-label">السرعة</span>
+        <select id="speed">
+          <option value="1700">هادئة</option>
+          <option value="1050" selected>عادية</option>
+          <option value="550">سريعة</option>
+        </select>
+      </label>
+    </section>
+
     <div class="layout">
-      <aside class="lesson-rail">
+      <aside class="lesson-rail" id="lessonRail">
         <div class="rail-heading"><span>المسار التعليمي</span><span class="rail-count">01 — 08</span></div>
+        <button class="mobile-lesson-toggle" id="mobileLessonToggle" type="button" aria-expanded="false" aria-controls="lessonNav">
+          <span class="mobile-lesson-meta">
+            <span class="mobile-lesson-badge" id="mobileLessonNum">01 / 08</span>
+            <b id="mobileLessonTitle">الإدخال والإخراج</b>
+          </span>
+          <span class="mobile-lesson-action"><span>تغيير الدرس</span><i class="chev" aria-hidden="true">▾</i></span>
+        </button>
         <nav id="lessonNav" class="lesson-nav" aria-label="دروس البرمجة"></nav>
-        <div class="rail-foot"><span>المفهوم البرمجي يبقى،<br>والصياغة تختلف من لغة للثانية.</span></div>
+        <div class="rail-foot"><span>المفهوم البرمجي ثابت،<br>والصياغة تختلف من لغة إلى أخرى.</span></div>
       </aside>
 
       <main class="lesson-workspace">
@@ -31,34 +63,59 @@
           <div class="progress-box"><span id="progressText"></span><div class="progress-track"><i id="progressBar"></i></div></div>
         </section>
 
+        <p class="first-run-hint" id="firstRunHint">اضغط «شغّل الحركة» لتتبّع تنفيذ الكود خطوةً بخطوة، أو غيّر القيم في المشهد لتجربة حالات جديدة.</p>
+
         <div class="work-grid">
           <section class="code-card panel">
-            <div class="card-header"><div><b>الكود</b><small>السطر المضيء هو الخطوة الحالية</small></div><div class="language-switch" role="group" aria-label="لغة المثال"><button class="lang active" data-lang="python">Python</button><button class="lang" data-lang="js">JavaScript</button><button class="lang" data-lang="java">Java</button><button class="lang" data-lang="cpp">C++</button></div></div>
+            <div class="card-header"><div><b>الكود</b><small>السطر المظلّل يمثّل الخطوة الحالية</small></div><div class="language-switch" id="langSwitchGroup" role="group" aria-label="لغة المثال"><button class="lang active" type="button" data-lang="python">Python</button><button class="lang" type="button" data-lang="js">JavaScript</button><button class="lang" type="button" data-lang="java">Java</button><button class="lang" type="button" data-lang="cpp">C++</button></div></div>
             <div class="editor-window"><div class="editor-bar"><span class="traffic"><i></i><i></i><i></i></span><span id="filename">lesson.py</span><span class="editor-spacer"></span><span class="editor-label">مثال تعليمي</span></div><div class="code-content" id="codeContent" dir="ltr"></div></div>
-            <div class="concept-note"><p id="conceptNote"></p></div>
             <div class="control-row">
-              <button id="playBtn" class="btn btn-play">▶ <span>شغّل الحركة</span></button>
-              <button id="stepBtn" class="btn btn-soft">خطوة تالية <span>⏭</span></button>
-              <button id="resetBtn" class="btn btn-icon" title="إعادة الدرس">↺</button>
-              <label class="speed-control">السرعة<select id="speed"><option value="1700">هادئة</option><option value="1050" selected>عادية</option><option value="550">سريعة</option></select></label>
+              <button id="playBtn" type="button" class="btn btn-play">▶ <span>شغّل الحركة</span></button>
+              <button id="stepBtn" type="button" class="btn btn-soft">خطوة تالية <span>⏭</span></button>
+              <button id="resetBtn" type="button" class="btn btn-icon" title="إعادة الدرس" aria-label="إعادة الدرس">↺</button>
+            </div>
+            <div class="optional-block">
+              <button class="disclosure-bar" id="explainToggle" type="button" aria-expanded="false" aria-controls="conceptWrap">
+                <span>شرح المفهوم</span>
+                <i class="chev" aria-hidden="true">▾</i>
+              </button>
+              <div class="disclosure-body" id="conceptWrap" hidden>
+                <div class="concept-note"><p id="conceptNote"></p></div>
+              </div>
             </div>
           </section>
 
           <section class="visual-card panel">
-            <div class="card-header visual-header"><div><b>شوف شنو يصير</b><small id="visualSub">المشهد يتحرك مع تنفيذ الكود</small></div><span class="run-state" id="runState">جاهز</span></div>
+            <div class="card-header visual-header"><div><b>شاهد ما يحدث</b><small id="visualSub">المشهد يتحرك مع تنفيذ الكود</small></div><span class="run-state" id="runState">جاهز</span></div>
             <div class="stage" id="stage" aria-live="polite"></div>
             <div class="stage-bottom"><p id="stepExplanation"></p><div class="stage-meta"><span id="stepCounter"></span><span class="step-track" id="stepTrack"></span></div></div>
           </section>
         </div>
 
-        <section class="exercise-card panel" id="exercises" aria-labelledby="exTitle"><div class="card-header"><div><b id="exTitle"></b><small id="exSub"></small></div><span class="run-state" id="exScore"></span></div><div id="exBody"></div></section>
-
-        <section class="flow-strip">
-          <div class="flow-copy"><div><b>حوّل الدرس إلى فكرة مشهد</b><small>برومبت مرتب تقدر تنسخه إلى Google Flow</small></div></div>
-          <button class="btn btn-flow" id="flowBtn">جهّز برومبت Flow <span>↗</span></button>
+        <section class="exercise-card panel" id="exercises" aria-labelledby="exTitle">
+          <button class="disclosure-header" id="exercisesToggle" type="button" aria-expanded="false" aria-controls="exCollapse">
+            <span class="disclosure-copy"><b id="exTitle">تمارين الدرس</b><small id="exSub">اختبر فهمك قبل الانتقال إلى الدرس التالي</small></span>
+            <span class="disclosure-end"><span class="run-state" id="exScore">0 / 2</span><i class="chev" aria-hidden="true">▾</i></span>
+          </button>
+          <div class="disclosure-panel" id="exCollapse" hidden>
+            <div id="exBody"></div>
+          </div>
         </section>
-        <section class="prompt-card" id="promptCard" hidden><div class="prompt-top"><div><b>برومبت المشهد</b><small>مبني على خطوات الدرس والقيم الحالية</small></div><button id="copyBtn" class="btn btn-soft">نسخ</button></div><pre id="promptText"></pre></section>
-        <footer class="lesson-footer"><span>الفكرة مشتركة بين لغات كثيرة؛ المثال هنا يوضحها بصياغة Python أو JavaScript أو Java أو C++.</span><span class="creator-credit">تم إنشاء الموقع بواسطة المهندس محمد رشيد حميد · <a href="https://www.instagram.com/m7.ai.g/" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستغرام المهندس محمد رشيد حميد: @m7.ai.g">@m7.ai.g</a></span><span>خُطوة <i>·</i> مختبر بصري</span></footer>
+
+        <section class="flow-card panel" id="flowSection">
+          <button class="disclosure-header" id="flowToggle" type="button" aria-expanded="false" aria-controls="flowCollapse">
+            <span class="disclosure-copy"><b>حوّل الدرس إلى فكرة مشهد</b><small>وصف مشهد جاهز يمكنك نسخه إلى Google Flow</small></span>
+            <span class="disclosure-end"><span class="flow-badge">Flow</span><i class="chev" aria-hidden="true">▾</i></span>
+          </button>
+          <div class="disclosure-panel" id="flowCollapse" hidden>
+            <div class="flow-strip">
+              <button class="btn btn-flow" id="flowBtn" type="button">جهّز نص Flow <span>↗</span></button>
+            </div>
+            <section class="prompt-card" id="promptCard" hidden><div class="prompt-top"><div><b>نص المشهد</b><small>مبني على خطوات الدرس والقيم الحالية</small></div><button id="copyBtn" class="btn btn-soft" type="button">نسخ</button></div><pre id="promptText"></pre></section>
+          </div>
+        </section>
+
+        <footer class="lesson-footer"><span>الفكرة مشتركة بين لغات عديدة؛ والمثال هنا يوضّحها بصياغة Python أو JavaScript أو Java أو &#x2066;C++&#x2069;.</span><span class="creator-credit">تم إنشاء الموقع بواسطة المهندس محمد رشيد حميد · <a id="creatorLink" href="https://www.instagram.com/m7.ai.g/" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستغرام المهندس محمد رشيد حميد: @m7.ai.g">@m7.ai.g</a></span><span>خُطوة <i>·</i> مختبر بصري</span></footer>
       </main>
     </div>
   </div>

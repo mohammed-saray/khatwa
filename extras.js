@@ -1,4 +1,4 @@
-/* خُطوة — إضافات: واجهة إنجليزية، ألوان الموقع، تمارين. يعمل فوق app.js بدون تعديل منطق الدروس. */
+/* خُطوة — إضافات: واجهة إنجليزية، ألوان الموقع، تمارين، وأقسام قابلة للطي. يعمل فوق app.js بدون تعديل منطق الدروس. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -9,7 +9,13 @@
 
   let ui = LS.get('khatwa-ui', 'ar') === 'en' ? 'en' : 'ar';
   let theme = LS.get('khatwa-theme', 'paper');
-  const THEMES = { paper: ['ورقي', 'Paper', '#f3eee3'], ocean: ['محيط', 'Ocean', '#e9f0f4'], forest: ['غابة', 'Forest', '#eceee1'], plum: ['برقوق', 'Plum', '#f0eaf1'], night: ['ليلي', 'Night', '#15130f'] };
+  const THEMES = {
+    paper: ['ورقي', 'Paper', '#FAF9F6'],
+    ocean: ['محيط', 'Ocean', '#F2F6F9'],
+    forest: ['غابة', 'Forest', '#F4F6F0'],
+    plum: ['برقوق', 'Plum', '#F7F4F8'],
+    night: ['ليلي', 'Night', '#13121A']
+  };
   if (!THEMES[theme]) theme = 'paper';
 
   /* ---------- نصوص الواجهة الثابتة ---------- */
@@ -18,31 +24,41 @@
     'خُطوة': 'Khatwa',
     'خ': 'K',
     '8 مفاهيم · 4 لغات': '8 concepts · 4 languages',
+    'الإعدادات': 'Settings',
+    'ألوان الموقع': 'Site theme',
+    'ورقي': 'Paper',
+    'محيط': 'Ocean',
+    'غابة': 'Forest',
+    'برقوق': 'Plum',
+    'ليلي': 'Night',
     'المسار التعليمي': 'Learning path',
-    'المفهوم البرمجي يبقى،': 'The concept stays,',
-    'والصياغة تختلف من لغة للثانية.': 'the syntax changes from language to language.',
+    'تغيير الدرس': 'Change lesson',
+    'المفهوم البرمجي ثابت،': 'The programming concept stays the same,',
+    'والصياغة تختلف من لغة إلى أخرى.': 'while syntax varies from one language to another.',
+    'اضغط «شغّل الحركة» لتتبّع تنفيذ الكود خطوةً بخطوة، أو غيّر القيم في المشهد لتجربة حالات جديدة.': 'Press “Play animation” to trace the code step by step, or change values in the scene to test new cases.',
     'الكود': 'Code',
-    'السطر المضيء هو الخطوة الحالية': 'The highlighted line is the current step',
+    'السطر المظلّل يمثّل الخطوة الحالية': 'The highlighted line is the current step',
     'مثال تعليمي': 'Teaching example',
     'شغّل الحركة': 'Play animation',
     'إيقاف': 'Pause',
     'خطوة تالية': 'Next step',
+    'شرح المفهوم': 'Concept explanation',
     'السرعة': 'Speed',
     'هادئة': 'Calm',
     'عادية': 'Normal',
     'سريعة': 'Fast',
-    'شوف شنو يصير': 'See what happens',
+    'شاهد ما يحدث': 'See what happens',
     'المشهد يتحرك مع تنفيذ الكود': 'The scene moves as the code runs',
     'جاهز': 'Ready',
-    'قيد الحركة': 'Running',
+    'قيد التشغيل': 'Running',
     'اكتمل المثال': 'Example finished',
     'حوّل الدرس إلى فكرة مشهد': 'Turn the lesson into a scene idea',
-    'برومبت مرتب تقدر تنسخه إلى Google Flow': 'A tidy prompt you can copy into Google Flow',
-    'جهّز برومبت Flow': 'Prepare Flow prompt',
-    'برومبت المشهد': 'Scene prompt',
+    'وصف مشهد جاهز يمكنك نسخه إلى Google Flow': 'A tidy scene prompt you can copy into Google Flow',
+    'جهّز نص Flow': 'Prepare Flow prompt',
+    'نص المشهد': 'Scene prompt',
     'مبني على خطوات الدرس والقيم الحالية': 'Built from the lesson steps and current values',
     'نسخ': 'Copy',
-    'الفكرة مشتركة بين لغات كثيرة؛ المثال هنا يوضحها بصياغة Python أو JavaScript أو Java أو C++.': 'The idea is shared across many languages; this example shows it in Python, JavaScript, Java or C++.',
+    'الفكرة مشتركة بين لغات عديدة؛ والمثال هنا يوضّحها بصياغة Python أو JavaScript أو Java أو \u2066C++\u2069.': 'The idea is shared across many languages; this example shows it in Python, JavaScript, Java or C++.',
     'تم إنشاء الموقع بواسطة المهندس محمد رشيد حميد ·': 'Site created by Eng. Mohammed Rasheed Hameed ·',
     'مختبر بصري': 'Visual lab',
     /* مشاهد */
@@ -59,12 +75,12 @@
     'عدد التكرارات (1–6)': 'Repetitions (1–6)',
     'كرّر إلى العدد': 'Repeat up to',
     'جرّب قيمة': 'Try a value',
-    'الدالة تستقبل قيمة وترجع نتيجة إلى مكان الاستدعاء': 'The function takes a value and returns a result to where it was called',
-    'غيّر القيم والفهرس وجرب': 'Change the values and the index, then try',
+    'تستقبل الدالة قيمة وتُرجع نتيجة إلى موضع الاستدعاء': 'The function takes a value and returns a result to where it was called',
+    'غيّر القيم والفهرس وجرّب': 'Change the values and the index, then try',
     'القيم (4 أعداد)': 'Values (4 numbers)',
     'الفهرس': 'Index',
     'أدخل أربعة أعداد وفهرسًا من 0 إلى 3': 'Enter four numbers and an index from 0 to 3',
-    'اننسخ البرومبت — الصقه في Google Flow': 'Prompt copied — paste it into Google Flow'
+    'نُسخ نص المشهد — الصقه في Google Flow': 'Prompt copied — paste it into Google Flow'
   };
   const RX = [[/^الخطوة (\d+) من (\d+)$/, (m, a, b) => 'Step ' + a + ' of ' + b]];
 
@@ -141,45 +157,45 @@
     } finally { sweeping = false; }
   }
 
-  /* ---------- التمارين ---------- */
+  /* ---------- التمارين (فصحى مبسطة وواضحة) ---------- */
   const EX = {
     io: [
-      { ar: 'إذا كان <code>name = "Sara"</code>، ماذا يطبع <code>print("Hello, " + name)</code>؟', en: 'If <code>name = "Sara"</code>, what does <code>print("Hello, " + name)</code> print?', o: ['Hello, Sara', 'Hello, name', 'Hello,Sara', 'Sara'], a: 0, ea: 'علامة + تلصق النص بقيمة المتغير، مو باسمه.', ee: 'The + joins the text with the variable\'s value, not its name.' },
-      { ar: 'أي دالة في Python تستقبل نصاً من المستخدم؟', en: 'Which Python function reads text from the user?', o: ['print()', 'input()', 'len()', 'range()'], a: 1, ea: 'input() تنتظر المستخدم وترجع اللي كتبه.', ee: 'input() waits for the user and returns what was typed.' }
+      { ar: 'إذا كان <code>name = "Sara"</code>، ماذا يطبع <code>print("Hello, " + name)</code>؟', en: 'If <code>name = "Sara"</code>, what does <code>print("Hello, " + name)</code> print?', o: ['Hello, Sara', 'Hello, name', 'Hello,Sara', 'Sara'], a: 0, ea: 'عامل + يدمج النص مع قيمة المتغير، لا مع اسمه.', ee: 'The + joins the text with the variable\'s value, not its name.' },
+      { ar: 'أي دالة في Python تستقبل نصاً من المستخدم؟', en: 'Which Python function reads text from the user?', o: ['print()', 'input()', 'len()', 'range()'], a: 1, ea: 'تنتظر الدالة input() إدخال المستخدم وتُرجع ما كتبه.', ee: 'input() waits for the user and returns what was typed.' }
     ],
     data: [
-      { ar: 'ما نوع القيمة <code>92</code>؟', en: 'What is the type of <code>92</code>?', o: ['str', 'int', 'bool'], a: 1, ea: 'عدد صحيح بدون علامات اقتباس.', ee: 'A whole number with no quotes.' },
-      { ar: 'ما نوع القيمة <code>"92"</code> (بين علامتي اقتباس)؟', en: 'What is the type of <code>"92"</code> (inside quotes)?', o: ['int', 'bool', 'str'], a: 2, ea: 'أي شي بين اقتباس هو نص حتى لو شكله رقم.', ee: 'Anything in quotes is text, even if it looks like a number.' }
+      { ar: 'ما نوع القيمة <code>92</code>؟', en: 'What is the type of <code>92</code>?', o: ['str', 'int', 'bool'], a: 1, ea: 'عدد صحيح دون علامتي اقتباس.', ee: 'A whole number with no quotes.' },
+      { ar: 'ما نوع القيمة <code>"92"</code> (بين علامتي اقتباس)؟', en: 'What is the type of <code>"92"</code> (inside quotes)?', o: ['int', 'bool', 'str'], a: 2, ea: 'أي قيمة بين علامتي اقتباس تُعدّ نصاً وإن بدت رقماً.', ee: 'Anything in quotes is text, even if it looks like a number.' }
     ],
     operators: [
       { ar: 'ما نتيجة <code>7 + 5 &gt; 10</code>؟', en: 'What is the result of <code>7 + 5 &gt; 10</code>?', o: ['True', 'False', '12', 'Error'], a: 0, ea: '7 + 5 = 12 و12 أكبر من 10، فالنتيجة True.', ee: '7 + 5 = 12 and 12 is greater than 10, so the result is True.' },
-      { ar: 'ما نتيجة <code>3 * 4 == 12</code>؟', en: 'What is the result of <code>3 * 4 == 12</code>?', o: ['True', 'False'], a: 0, ea: '== يقارن، و3 × 4 يساوي 12 فعلاً.', ee: '== compares, and 3 × 4 really equals 12.' }
+      { ar: 'ما نتيجة <code>3 * 4 == 12</code>؟', en: 'What is the result of <code>3 * 4 == 12</code>?', o: ['True', 'False'], a: 0, ea: 'العامل == يتحقق من التساوي، وحاصل 3 × 4 يساوي 12 بالفعل.', ee: '== compares, and 3 × 4 really equals 12.' }
     ],
     if: [
-      { ar: 'إذا كانت <code>grade = 45</code> والشرط <code>grade &gt;= 50</code>، أي فرع ينفذ؟', en: 'If <code>grade = 45</code> and the condition is <code>grade &gt;= 50</code>, which branch runs?', o: { ar: ['if', 'else', 'الفرعان معاً', 'لا شي'], en: ['if', 'else', 'Both', 'Neither'] }, a: 1, ea: '45 أقل من 50، فالشرط خطأ وينفذ else.', ee: '45 is below 50, so the condition is false and else runs.' },
-      { ar: 'إذا كانت <code>grade = 50</code> والشرط <code>grade &gt;= 50</code>، ماذا يطبع؟', en: 'If <code>grade = 50</code> and the condition is <code>grade &gt;= 50</code>, what prints?', o: ['Pass', 'Try again'], a: 0, ea: 'علامة &gt;= تشمل التساوي، فـ50 تنجح.', ee: '&gt;= includes equality, so 50 passes.' }
+      { ar: 'إذا كانت <code>grade = 45</code> والشرط <code>grade &gt;= 50</code>، أي فرع ينفذ؟', en: 'If <code>grade = 45</code> and the condition is <code>grade &gt;= 50</code>, which branch runs?', o: { ar: ['if', 'else', 'الفرعان معاً', 'لا شيء'], en: ['if', 'else', 'Both', 'Neither'] }, a: 1, ea: '45 أقل من 50، فالشرط غير متحقق ويُنفَّذ فرع else.', ee: '45 is below 50, so the condition is false and else runs.' },
+      { ar: 'إذا كانت <code>grade = 50</code> والشرط <code>grade &gt;= 50</code>، ماذا يطبع؟', en: 'If <code>grade = 50</code> and the condition is <code>grade &gt;= 50</code>, what prints?', o: ['Pass', 'Try again'], a: 0, ea: 'علامة &gt;= تشمل التساوي، لذلك تحقق القيمة 50 الشرط.', ee: '&gt;= includes equality, so 50 passes.' }
     ],
     for: [
-      { ar: 'كم مرة تنفذ <code>for i in range(1, 4)</code>؟', en: 'How many times does <code>for i in range(1, 4)</code> run?', o: ['2', '3', '4', '5'], a: 1, ea: 'تمر على 1 و2 و3؛ الرقم 4 ما يدخل.', ee: 'It visits 1, 2 and 3; the 4 is not included.' },
-      { ar: 'ما آخر قيمة تطبعها <code>for (let i = 1; i &lt;= 3; i++)</code>؟', en: 'What is the last value printed by <code>for (let i = 1; i &lt;= 3; i++)</code>?', o: ['2', '3', '4'], a: 1, ea: 'الشرط &lt;= يشمل 3، وبعدها i تصير 4 فتتوقف.', ee: 'The &lt;= includes 3; then i becomes 4 and the loop stops.' }
+      { ar: 'كم مرة تنفذ <code>for i in range(1, 4)</code>؟', en: 'How many times does <code>for i in range(1, 4)</code> run?', o: ['2', '3', '4', '5'], a: 1, ea: 'تمرّ الحلقة على 1 و2 و3، ولا يشمل المدى العدد 4.', ee: 'It visits 1, 2 and 3; the 4 is not included.' },
+      { ar: 'ما آخر قيمة تطبعها <code>for (let i = 1; i &lt;= 3; i++)</code>؟', en: 'What is the last value printed by <code>for (let i = 1; i &lt;= 3; i++)</code>?', o: ['2', '3', '4'], a: 1, ea: 'يشمل الشرط &lt;= القيمة 3، ثم تصبح i مساوية لـ 4 فتتوقف الحلقة.', ee: 'The &lt;= includes 3; then i becomes 4 and the loop stops.' }
     ],
     while: [
       { ar: '<code>count = 1</code> ثم while <code>count &lt;= 3</code> مع <code>count += 1</code>. كم رقماً يطبع؟', en: '<code>count = 1</code>, then while <code>count &lt;= 3</code> with <code>count += 1</code>. How many numbers print?', o: ['2', '3', '4'], a: 1, ea: 'يطبع 1 و2 و3 ثم يتوقف.', ee: 'It prints 1, 2 and 3, then stops.' },
-      { ar: 'ماذا يصير لو حذفنا <code>count += 1</code>؟', en: 'What happens if we delete <code>count += 1</code>?', o: { ar: ['تتوقف بعد 3', 'تتكرر للأبد', 'خطأ في الكتابة'], en: ['Stops after 3', 'Repeats forever', 'Syntax error'] }, a: 1, ea: 'القيمة ما تتغير، فالشرط يبقى صحيح دائماً.', ee: 'The value never changes, so the condition stays true forever.' }
+      { ar: 'ماذا يحدث إذا حذفنا <code>count += 1</code>؟', en: 'What happens if we delete <code>count += 1</code>?', o: { ar: ['تتوقف بعد 3', 'تتكرر للأبد', 'خطأ في الكتابة'], en: ['Stops after 3', 'Repeats forever', 'Syntax error'] }, a: 1, ea: 'لا تتغير قيمة العدّاد، فيبقى الشرط صحيحاً دائماً.', ee: 'The value never changes, so the condition stays true forever.' }
     ],
     function: [
       { ar: 'الدالة <code>double(number)</code> ترجع <code>number * 2</code>. ماذا ترجع <code>double(7)</code>؟', en: 'The function <code>double(number)</code> returns <code>number * 2</code>. What does <code>double(7)</code> return?', o: ['7', '14', '27', '2'], a: 1, ea: '7 × 2 = 14.', ee: '7 × 2 = 14.' },
-      { ar: 'أي كلمة في Python ترجع نتيجة من الدالة؟', en: 'Which Python keyword sends a result back from a function?', o: ['print', 'return', 'def', 'input'], a: 1, ea: 'return تنهي الدالة وترجع القيمة لمكان الاستدعاء.', ee: 'return ends the function and hands the value back to the caller.' }
+      { ar: 'أي كلمة في Python ترجع نتيجة من الدالة؟', en: 'Which Python keyword sends a result back from a function?', o: ['print', 'return', 'def', 'input'], a: 1, ea: 'تُنهي الكلمة return تنفيذ الدالة وتُرجع القيمة إلى موضع الاستدعاء.', ee: 'return ends the function and hands the value back to the caller.' }
     ],
     list: [
-      { ar: '<code>scores = [4, 9, 2, 7]</code>. ماذا يعطي <code>scores[3]</code>؟', en: '<code>scores = [4, 9, 2, 7]</code>. What does <code>scores[3]</code> give?', o: ['2', '7', '9', '4'], a: 1, ea: 'العد يبدأ من 0، فالفهرس 3 هو العنصر الرابع: 7.', ee: 'Counting starts at 0, so index 3 is the fourth item: 7.' },
+      { ar: '<code>scores = [4, 9, 2, 7]</code>. ماذا يعطي <code>scores[3]</code>؟', en: '<code>scores = [4, 9, 2, 7]</code>. What does <code>scores[3]</code> give?', o: ['2', '7', '9', '4'], a: 1, ea: 'يبدأ العدّ من الصفر، لذا يشير الفهرس 3 إلى العنصر الرابع: 7.', ee: 'Counting starts at 0, so index 3 is the fourth item: 7.' },
       { ar: 'ما فهرس أول عنصر في القائمة؟', en: 'What is the index of the first item in a list?', o: ['0', '1', '-1', '2'], a: 0, ea: 'أغلب اللغات تبدأ الفهرسة من الصفر.', ee: 'Most languages start indexing at zero.' }
     ]
   };
   const EXTXT = {
     title: ['تمارين الدرس', 'Lesson exercises'],
-    sub: ['جرّب نفسك قبل ما تنتقل للدرس الجاي', 'Test yourself before moving on'],
-    wrong: ['مو صحيح، جرّب مرة ثانية.', 'Not quite, try again.'],
+    sub: ['اختبر فهمك قبل الانتقال إلى الدرس التالي', 'Test yourself before moving on'],
+    wrong: ['إجابة غير صحيحة، حاول مرة أخرى.', 'Not quite, try again.'],
     right: ['صحيح! ', 'Correct! ']
   };
   const tx = k => EXTXT[k][ui === 'en' ? 1 : 0];
@@ -231,6 +247,58 @@
     }
   });
 
+  /* ---------- أقسام قابلة للطي ومحدّد الدرس المدمج على الجوال ---------- */
+  function bindDisclosure(btnId, panelId) {
+    const btn = $(btnId), panel = $(panelId);
+    if (!btn || !panel) return;
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(next));
+      panel.hidden = !next;
+    });
+  }
+  bindDisclosure('settingsToggle', 'settingsPanel');
+  bindDisclosure('explainToggle', 'conceptWrap');
+  bindDisclosure('exercisesToggle', 'exCollapse');
+  bindDisclosure('flowToggle', 'flowCollapse');
+
+  const rail = $('lessonRail'), mobToggle = $('mobileLessonToggle');
+  function closeMobileLessons() {
+    if (!rail || !mobToggle) return;
+    rail.classList.remove('is-open');
+    mobToggle.setAttribute('aria-expanded', 'false');
+  }
+  function syncMobileLesson() {
+    const numEl = $('mobileLessonNum'), titleEl = $('mobileLessonTitle');
+    if (!numEl || !titleEl) return;
+    const idx = lessons.indexOf(current);
+    numEl.textContent = `${String(idx + 1).padStart(2, '0')} / 08`;
+    titleEl.textContent = ui === 'en' && EN[current.id] ? EN[current.id].title : current.title;
+  }
+  if (mobToggle && rail) {
+    mobToggle.addEventListener('click', () => {
+      const next = !rail.classList.contains('is-open');
+      rail.classList.toggle('is-open', next);
+      mobToggle.setAttribute('aria-expanded', String(next));
+    });
+    $('lessonNav').addEventListener('click', e => {
+      if (e.target.closest('.lesson-link')) closeMobileLessons();
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (rail && rail.classList.contains('is-open')) {
+      closeMobileLessons();
+      if (mobToggle) mobToggle.focus();
+    } else if ($('settingsPanel') && !$('settingsPanel').hidden) {
+      $('settingsPanel').hidden = true;
+      if ($('settingsToggle')) {
+        $('settingsToggle').setAttribute('aria-expanded', 'false');
+        $('settingsToggle').focus();
+      }
+    }
+  });
+
   /* ---------- ربط مع app.js ---------- */
   let exLesson = null;
   const baseRender = render, baseNav = renderNav;
@@ -242,25 +310,33 @@
       const fn = STEP[current.id + ':' + st.scene];
       if (fn) $('stepExplanation').textContent = fn(st);
     }
+    syncMobileLesson();
     sweep(document.body);
     if (exLesson !== current.id) { exLesson = current.id; renderExercises(); }
   }
   render = function () { baseRender.apply(this, arguments); after(); };
-  renderNav = function () { baseNav.apply(this, arguments); sweep($('lessonNav')); markDone(); };
+  renderNav = function () { baseNav.apply(this, arguments); syncMobileLesson(); sweep($('lessonNav')); markDone(); };
 
-  /* توست: يترجم لما يتغير نصه */
+  /* توست: يترجم عند تغيّر نصه */
   ['toast', 'playBtn', 'runState'].forEach(id => new MutationObserver(() => { if (ui === 'en') sweep($(id)); }).observe($(id), { childList: true, characterData: true, subtree: true }));
 
   /* ---------- لغة الواجهة ---------- */
   function applyChrome() {
-    const root = document.documentElement;
-    root.lang = ui; root.dir = ui === 'en' ? 'ltr' : 'rtl';
-    $('uiToggle').textContent = ui === 'en' ? 'عربي' : 'EN';
-    $('uiToggle').setAttribute('aria-label', ui === 'en' ? 'التبديل إلى العربية' : 'Switch to English');
-    document.title = ui === 'en' ? 'Khatwa | Programming Basics Lab' : 'خُطوة | مختبر أساسيات البرمجة';
-    $('resetBtn').title = ui === 'en' ? 'Restart lesson' : 'إعادة الدرس';
-    $('themes').setAttribute('aria-label', ui === 'en' ? 'Site colours' : 'ألوان الموقع');
-    document.querySelectorAll('.swatch').forEach(b => { b.title = THEMES[b.dataset.pick][ui === 'en' ? 1 : 0]; b.setAttribute('aria-label', b.title); });
+    const root = document.documentElement, en = ui === 'en';
+    root.lang = ui; root.dir = en ? 'ltr' : 'rtl';
+    $('uiToggle').textContent = en ? 'عربي' : 'EN';
+    $('uiToggle').setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+    document.title = en ? 'Khatwa | Programming Basics Lab' : 'خُطوة | مختبر أساسيات البرمجة';
+    const resetLabel = en ? 'Restart lesson' : 'إعادة الدرس';
+    $('resetBtn').title = resetLabel;
+    $('resetBtn').setAttribute('aria-label', resetLabel);
+    $('themes').setAttribute('aria-label', en ? 'Site theme' : 'ألوان الموقع');
+    if ($('settingsPanel')) $('settingsPanel').setAttribute('aria-label', en ? 'Display and speed settings' : 'إعدادات العرض والسرعة');
+    if ($('brandLink')) $('brandLink').setAttribute('aria-label', en ? 'Khatwa - Home' : 'خطوة - الصفحة الرئيسية');
+    if ($('lessonNav')) $('lessonNav').setAttribute('aria-label', en ? 'Programming lessons' : 'دروس البرمجة');
+    if ($('langSwitchGroup')) $('langSwitchGroup').setAttribute('aria-label', en ? 'Example language' : 'لغة المثال');
+    if ($('creatorLink')) $('creatorLink').setAttribute('aria-label', en ? 'Eng. Mohammed Rasheed Hameed on Instagram: @m7.ai.g' : 'حساب إنستغرام المهندس محمد رشيد حميد: @m7.ai.g');
+    document.querySelectorAll('.swatch').forEach(b => { b.title = THEMES[b.dataset.pick][en ? 1 : 0]; b.setAttribute('aria-label', b.title); });
   }
   function setUI(next) {
     ui = next; LS.set('khatwa-ui', ui);
