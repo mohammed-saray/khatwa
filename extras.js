@@ -122,7 +122,7 @@
     'list:select': () => `The pointer moves to index ${labState.listIndex}, which is item number ${labState.listIndex + 1}.`,
     'list:read': () => `The program reads the selected value: ${labState.listValues[labState.listIndex]}.`
   };
-  lessons.forEach(l => { const e = EN[l.id]; if (e) { T[l.title] = e.title; T[l.group] = e.group; T[l.subtitle] = e.sub; } });
+  lessons.forEach(l => { const e = EN[l.id]; if (e) { l.titleEn = e.title; T[l.title] = e.title; T[l.group] = e.group; T[l.subtitle] = e.sub; } });
 
   /* ---------- مترجم النصوص ---------- */
   const seen = new WeakMap();
