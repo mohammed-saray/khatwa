@@ -2,7 +2,7 @@
 
 An interactive teaching project that explains concepts shared by many programming languages, with examples you can switch between Python, JavaScript, Java and C++.
 
-**Live:** https://mohammed-saray.github.io/khatwa/
+**Live:** https://khatwa-lab.github.io/
 
 > The lesson interface is in Arabic.
 
